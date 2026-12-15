@@ -1,0 +1,43 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": { "major": 3, "minor": 31, "patch": 0 },
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+            },
+            "architecture": { "value": "x64", "strategy": "external" },
+            "toolset": { "value": "host=x64", "strategy": "external" }
+        },
+        {
+            "name": "qt-debug",
+            "displayName": "Qt 6.9.3 - Debug",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "qt-release",
+            "displayName": "Qt 6.9.3 - Release",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "qt-debug",
+            "configurePreset": "qt-debug"
+        },
+        {
+            "name": "qt-release",
+            "configurePreset": "qt-release"
+        }
+    ]
+}
